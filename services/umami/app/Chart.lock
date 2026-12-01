@@ -1,6 +1,6 @@
 dependencies:
 - name: umami
   repository: https://repo.helmforge.dev
-  version: 2.4.7
-digest: sha256:e34700ef0fecce2cf8aa70663fde3f0bd57edbb8226ebd6aec54a20e27047fed
-generated: "2026-11-22T13:23:05.935530903Z"
+  version: 2.4.10
+digest: sha256:da0b8d0baeea5d7f9fef699256042bc8b3d8e636c33f5a23ac003003a550c909
+generated: "2026-12-01T13:16:19.650109614Z"
