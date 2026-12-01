@@ -1,6 +1,6 @@
 dependencies:
 - name: ferry-demo
   repository: oci://ghcr.io/salishseawolf/charts
-  version: 0.1.57
-digest: sha256:29892ee72f6dab4b52068de5cd570aadc50ebc41033dff1860615d7afaeca31e
-generated: "2026-11-24T20:15:55.262834126Z"
+  version: 0.1.62
+digest: sha256:696027c938a126dc36de722df48b921021cc8ebe8db953589dba497d4ac91bc9
+generated: "2026-11-30T18:16:30.238493858Z"
