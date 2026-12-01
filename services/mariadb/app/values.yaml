@@ -16,7 +16,7 @@ mariadb:
   # serverVersion separately (services/kimai/app/values.yaml).
   image:
     repository: docker.io/library/mariadb
-    tag: "13.0.2"
+    tag: "13.1.2"
   # The only hcloud volume: InnoDB rewrites its redo log in place, and on
   # SeaweedFS every flush logged the file's whole chunk list in the filer's
   # metadata log (~10 GiB/day; it filled SeaweedFS on 2026-10-18).
