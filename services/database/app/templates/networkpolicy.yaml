@@ -86,3 +86,28 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: cnpg-system
+---
+# Prometheus scrapes each instance's CNPG exporter (the Cluster's PodMonitor).
+# Without this the scrapes are refused and every CNPG metric is missing.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-prometheus-metrics
+  namespace: "database"
+spec:
+  podSelector:
+    matchLabels:
+      cnpg.io/cluster: main-db
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 9187

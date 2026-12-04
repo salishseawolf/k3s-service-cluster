@@ -1,0 +1,16 @@
+# Restic locks in this service's VolSync B2 repo. A mover killed mid-run (pod
+# deleted, node evicted, OOM) leaves its lock, and the next forget/prune fails
+# with "repository is already locked". `unlock` removes only stale locks;
+# `unlock --all` removes every lock, so first check that no
+# volsync-src-ferry-demo-backups pod is Running.
+
+[tasks."backup:locks"]
+description = "Show restic locks in ferry-demo-backups (age, host, pid)"
+env = { VOLSYNC_ITEM = "VolSync B2 ferry-demo-backups" }
+run = "bash ../../scripts/volsync-locks.sh show"
+
+[tasks."backup:unlock"]
+description = "Remove stale restic locks in ferry-demo-backups (--all: every lock)"
+env = { VOLSYNC_ITEM = "VolSync B2 ferry-demo-backups" }
+usage = 'flag "--all" help="Remove every lock, not only stale ones (no mover may be running)"'
+run = "bash ../../scripts/volsync-locks.sh clear ${usage_all:+--all}"

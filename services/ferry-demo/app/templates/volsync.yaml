@@ -36,6 +36,15 @@ spec:
     cacheCapacity: 2Gi
     # SeaweedFS follows the pod; local-path would pin the mover to one node.
     cacheStorageClassName: seaweedfs-storage
+    # Not the namespace LimitRange's default 256Mi: restic was OOMKilled
+    # backing up the 1.5 GiB of dumps (69 times, 2026-12-02 to 12-04), and each
+    # kill left a lock that failed every later run's forget.
+    moverResources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        memory: 512Mi
     # PSA restricted: as the dump job's uid (the Postgres image's user, 26),
     # which owns the dumps.
     moverSecurityContext:
