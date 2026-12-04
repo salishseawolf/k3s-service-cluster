@@ -37,7 +37,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: runner
-        image: 'gitea/runner:5.4.1-dind'
+        image: 'gitea/runner:6.1.0-dind'
         imagePullPolicy: Always
         securityContext:
           privileged: true
