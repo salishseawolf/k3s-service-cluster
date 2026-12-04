@@ -1,12 +1,12 @@
 dependencies:
 - name: kube-prometheus-stack
   repository: https://prometheus-community.github.io/helm-charts
-  version: 93.11.1
+  version: 94.4.0
 - name: loki
   repository: https://grafana.github.io/helm-charts
   version: 7.7.0
 - name: alloy
   repository: https://grafana.github.io/helm-charts
   version: 1.16.0
-digest: sha256:68adac58c82372c8c5402544176e1d504f87b838c71802e4f938c9dbae14648d
-generated: "2026-11-30T05:19:34.981266845Z"
+digest: sha256:576f9f9fdfaf4676e331c428856a398990e000f9ecfd6c6c56a873a54a23e30b
+generated: "2026-12-04T21:17:04.570585131Z"
