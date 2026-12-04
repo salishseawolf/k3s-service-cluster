@@ -112,6 +112,16 @@ authentik:
       ignore-check.kube-linter.io/no-read-only-root-fs: >-
         TODO(lint), see docs/todo.md "Fix linting issues": authentik worker is SSO for everything;
         test a read-only root separately.
+    # Not the namespace LimitRange's 500m: background tasks burst past it
+    # for well under a second (31% of CFS periods throttled, 2026-12-04,
+    # while the 2-minute average peaked at 0.19 cores).
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
     volumes:
       - name: blueprints
         configMap: {name: authentik-blueprints}
