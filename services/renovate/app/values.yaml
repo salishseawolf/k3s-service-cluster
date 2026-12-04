@@ -18,13 +18,15 @@ repositories: salishseawolf/k3s-service-cluster
 botUsername: "salishseawolf-renovate[bot]"
 logLevel: info
 
+# Runs peak at ~750 MiB (median) and over 900 MiB one hour in ten
+# (2026-12-04); 1Gi OOMKilled the 2026-11-30 window runs.
 resources:
   requests:
     cpu: 250m
-    memory: 512Mi
+    memory: 768Mi
   limits:
     cpu: "1"
-    memory: 1Gi
+    memory: 2Gi
 
 secrets:
   githubApp:
