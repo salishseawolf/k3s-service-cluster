@@ -15,7 +15,7 @@ spec:
       restartPolicy: Never
       containers:
       - name: psql
-        image: postgres:18-alpine
+        image: postgres:19-alpine
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
