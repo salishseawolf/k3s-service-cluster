@@ -15,58 +15,25 @@ data:
       name: Copyparty Filer
       labels:
         blueprints.goauthentik.io/instantiate: "true"
+    # Copyparty is being removed. Phase 1: delete its objects in Authentik
+    # (outpost first, so Authentik tears down ak-outpost-copyparty while the
+    # copyparty namespace still exists). Phase 2 deletes this blueprint and
+    # services/copyparty. Removing a blueprint alone would leave its objects.
     entries:
-      - model: authentik_providers_proxy.proxyprovider
-        state: present
-        id: provider-copyparty
-        identifiers:
-          name: Copyparty Filer
-        attrs:
-          authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
-          invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
-          mode: forward_single
-          external_host: "https://files.{{ .Values.domain }}"
-          access_token_validity: hours=24
-
-      - model: authentik_core.application
-        state: present
-        id: app-copyparty
-        identifiers:
-          slug: copyparty
-        attrs:
-          name: Copyparty
-          provider: !KeyOf provider-copyparty
-          meta_launch_url: "https://files.{{ .Values.domain }}"
-          meta_description: "File sharing and storage"
-          meta_icon: ""
-          policy_engine_mode: any
-          group: "Storage"
-
       - model: authentik_outposts.outpost
-        state: present
-        id: outpost-copyparty
+        state: absent
         identifiers:
           name: Copyparty Filer Outpost
-        attrs:
-          type: proxy
-          providers:
-            - !KeyOf provider-copyparty
-          # Authentik-managed outpost: authentik deploys ak-outpost-copyparty
-          # into copyparty; the manual outpost Deployment/token machinery is gone.
-          service_connection: !Find [authentik_outposts.kubernetesserviceconnection, [name, "Local Kubernetes Cluster"]]
-          config:
-            kubernetes_namespace: copyparty
-            object_naming_template: ak-outpost-copyparty
-            # Routing lives in git (ak-outpost-copyparty-direct IngressRoute plus the
-            # app's forward-auth Middleware). Authentik's own Ingress and
-            # Middleware were untracked duplicates pointing at a missing TLS
-            # secret. Disabled components are skipped, not deleted.
-            kubernetes_disabled_components:
-              - ingress
-              - traefik middleware
-              - httproute
-            authentik_host: http://identity-authentik-server.identity.svc.cluster.local
-            authentik_host_browser: "https://auth.{{ .Values.domain }}"
+
+      - model: authentik_core.application
+        state: absent
+        identifiers:
+          slug: copyparty
+
+      - model: authentik_providers_proxy.proxyprovider
+        state: absent
+        identifiers:
+          name: Copyparty Filer
   blueprint-default-login-customization.yaml: |
     # Customizes Authentik's built-in default login identification stage to show
     # the "Forgot password?" link on the user/email prompt instead of the password prompt.
