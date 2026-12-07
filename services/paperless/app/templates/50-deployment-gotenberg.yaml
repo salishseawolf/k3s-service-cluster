@@ -28,7 +28,9 @@ spec:
             - gotenberg
           args:
             - --chromium-disable-javascript=true
-            - --chromium-allow-list=file:///tmp/.*
+            # Anchored: a matching URL skips Gotenberg's private-IP deny, and an
+            # unanchored pattern matches anywhere in the URL (9.x warns).
+            - --chromium-allow-list=^file:///tmp/.*
           ports:
             - name: http
               containerPort: 3000
