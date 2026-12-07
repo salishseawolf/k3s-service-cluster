@@ -50,7 +50,7 @@ flowchart LR
   user([Users]) --> lb[Hetzner load balancer<br/>PROXY protocol]
   lb --> traefik[Traefik<br/>on every node]
   traefik -->|forward-auth| authentik[Authentik SSO]
-  traefik --> apps[Apps<br/>Gitea, Paperless, Kimai,<br/>Copyparty, Homarr, Umami]
+  traefik --> apps[Apps<br/>Gitea, Paperless, Kimai,<br/>Outline, Homarr, Umami]
   apps --> cnpg[(CloudNativePG<br/>3 instances)]
   apps --> seaweed[(SeaweedFS<br/>via FUSE CSI)]
   cnpg -->|barman-cloud| b2[(Backblaze B2)]

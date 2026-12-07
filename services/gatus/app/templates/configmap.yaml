@@ -42,16 +42,6 @@ data:
         success: 2
         alerts:
           - type: slack
-      - name: Copyparty
-        group: services
-        url: "tcp://copyparty.copyparty.svc.cluster.local:3923"
-        interval: 60s
-        conditions:
-          - "[CONNECTED] == true"
-        failures: 3
-        success: 2
-        alerts:
-          - type: slack
       - name: K3s API
         group: platform
         url: "tcp://kubernetes.default.svc.cluster.local:443"

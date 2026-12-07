@@ -9,8 +9,7 @@ spec:
   routes:
   # The outpost's own endpoints (start, callback, sign_out, ping) can't sit
   # behind the forward-auth they implement. Only this prefix bypasses it;
-  # nothing here proxies to the filer. Same pattern as copyparty's
-  # ak-outpost-copyparty-direct. Priority beats the filer route above.
+  # nothing here proxies to the filer. Priority beats the filer route above.
   - kind: Rule
     match: Host(`filer-s3.{{ .Values.domain }}`) && PathPrefix(`/outpost.goauthentik.io/`)
     priority: 150

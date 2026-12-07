@@ -139,7 +139,7 @@ it empty) so SeaweedFS starts fresh; VolSync then repopulates every
 seaweedfs-backed PVC at the file level.
 
 For each backed-up PVC (gitea-data, paperless-data, paperless-media,
-copyparty-data, kimai-data, outline-data, and `mariadb-dump` in `database`), scale the consuming
+kimai-data, outline-data, and `mariadb-dump` in `database`), scale the consuming
 workload to 0, then restore into the (empty, Argo-recreated) PVC with a
 ReplicationDestination using the same `volsync-b2-<pvc>` secret:
 
@@ -247,13 +247,12 @@ kubectl -n argocd get applications -w
 3. Gitea at `https://git.<domain>/` — repos, issues, PRs intact
 4. Paperless at `https://paperless.<domain>/` — documents searchable
 5. Homarr at `https://dashboard.<domain>/` — widgets load
-6. Copyparty at `https://files.<domain>/` — shares accessible
-7. Outline at `https://wiki.<domain>/`: documents (CNPG `outline`) and their
+6. Outline at `https://wiki.<domain>/`: documents (CNPG `outline`) and their
    attachments (`outline-data`) both present; restore both to matching points
    in time. Its Redis is disposable
-8. Kimai at `https://kimai.<domain>/`: SAML login lands on your existing
+7. Kimai at `https://kimai.<domain>/`: SAML login lands on your existing
    user (not the first-login wizard) and recent timesheets are there
-9. Gatus reports all-green for all endpoints
+8. Gatus reports all-green for all endpoints
 
 ## Appendix: Restore testing drill
 **Never trust a backup that hasn't been restored.** Perform a drill at least

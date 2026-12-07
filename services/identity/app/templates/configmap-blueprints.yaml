@@ -8,32 +8,6 @@ metadata:
   name: authentik-blueprints
   namespace: identity
 data:
-  blueprint-copyparty.yaml: |
-    ---
-    version: 1
-    metadata:
-      name: Copyparty Filer
-      labels:
-        blueprints.goauthentik.io/instantiate: "true"
-    # Copyparty is being removed. Phase 1: delete its objects in Authentik
-    # (outpost first, so Authentik tears down ak-outpost-copyparty while the
-    # copyparty namespace still exists). Phase 2 deletes this blueprint and
-    # services/copyparty. Removing a blueprint alone would leave its objects.
-    entries:
-      - model: authentik_outposts.outpost
-        state: absent
-        identifiers:
-          name: Copyparty Filer Outpost
-
-      - model: authentik_core.application
-        state: absent
-        identifiers:
-          slug: copyparty
-
-      - model: authentik_providers_proxy.proxyprovider
-        state: absent
-        identifiers:
-          name: Copyparty Filer
   blueprint-default-login-customization.yaml: |
     # Customizes Authentik's built-in default login identification stage to show
     # the "Forgot password?" link on the user/email prompt instead of the password prompt.

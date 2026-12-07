@@ -71,7 +71,6 @@ services/*/app/             Argo CD: application Helm charts
   identity/                  Authentik umbrella chart + all blueprints
   gitea/                     Gitea with SSH, OIDC, actions
   gitea-actions/             Runner deployment
-  copyparty/                 File sharing
   homarr/                    Dashboard (edge-gated forward-auth)
   paperless/                 Document management (OIDC)
   kimai/                     Time tracking (SAML); a tenant of the shared MariaDB
@@ -362,8 +361,7 @@ access control happens behind it:
 Web routes, by design:
 
 - **Public:** the personal site, the ferry map (`ferries.`, rate-limited),
-  Copyparty share links (`files.`, for people outside the org), Umami's
-  tracking paths, and Authentik itself (`auth.`, the login page,
+  Umami's tracking paths, and Authentik itself (`auth.`, the login page,
   rate-limited).
 - **Everything else is behind forward-auth.** Apps with their own Authentik
   login (Gitea, Paperless, Outline OIDC; Kimai SAML) are gated too, so no request
@@ -384,9 +382,9 @@ Web routes, by design:
   health checks look like `192.168.1.10` too (since 2026-10-15 via a PROXY
   header naming the LB itself), so the 2222 service health-checks Traefik's
   8443 instead of 2222; otherwise every check reaches Gitea's SSH server.
-- **Outpost exceptions:** on `files.` and `filer-s3.`, the prefix
-  `/outpost.goauthentik.io/` goes straight to that app's Authentik outpost
-  (`ak-outpost-*-direct` IngressRoutes), without forward-auth: these are the
+- **Outpost exceptions:** on `filer-s3.`, the prefix
+  `/outpost.goauthentik.io/` goes straight to the filer's Authentik outpost
+  (the `ak-outpost-*-direct` IngressRoute), without forward-auth: these are the
   login handshake endpoints (start, callback, sign_out, ping) that forward-auth
   itself depends on. They only redirect to `auth.` or return a status code;
   nothing there proxies to the app. All outpost routing is in git; the
