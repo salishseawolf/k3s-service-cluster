@@ -5,7 +5,7 @@ domain: ""
 
 image:
   repository: ghcr.io/renovatebot/renovate
-  tag: "44.264.1"
+  tag: "45.20.1"
 
 # Hourly: Renovate's working cadence (act on Dependency Dashboard clicks,
 # clean up merged branches). Updates and their PRs happen only inside the
