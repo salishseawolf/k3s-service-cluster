@@ -5,4 +5,7 @@ metadata:
   namespace: identity
 data:
   AUTHENTIK_HOST: "https://auth.{{ .Values.domain }}"
+  # Required from 2026.11: a fresh install (a rebuild of this cluster) won't
+  # start without it. Older versions ignore it.
+  AUTHENTIK_WEB__BASE_URL: "https://auth.{{ .Values.domain }}"
   AUTHENTIK_EMAIL__FROM: "noreply@{{ .Values.domain }}"
