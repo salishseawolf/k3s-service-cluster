@@ -52,7 +52,7 @@ outline:
 redis:
   image:
     repository: docker.io/library/redis
-    tag: "8.12.1-alpine"
+    tag: "8.12.2-alpine"
   maxmemory: 48mb
   resources:
     requests:
