@@ -9,7 +9,7 @@ ferry-demo:
   server:
     # 1, or 0 to stop recording (a rebuild or a restore needs it: see the
     # upstream chart's README). Never more: the chart fails above 1.
-    replicas: 0
+    replicas: 1
 
   wsdot:
     # Field `access_code`, the WSDOT Traveler API access code.
