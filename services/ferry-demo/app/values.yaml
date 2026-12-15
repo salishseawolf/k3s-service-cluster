@@ -18,7 +18,11 @@ ferry-demo:
   postgres:
     # Its own single-instance cluster, not the shared main-db: raw_polls grows
     # ~26 GB a year (main-db would store it three times), and the app needs
-    # Postgres 18.6 with en_US.UTF-8 so dev dumps restore as they are.
+    # Postgres 19 with en_US.UTF-8 so dev dumps restore as they are.
+    # Upgraded in place from 18.6 on 2026-12-15. Drop this override once a
+    # chart release with the 19 default arrives through Renovate.
+    # yamllint disable-line rule:line-length
+    imageName: ghcr.io/cloudnative-pg/postgresql:19.0-202611300810-standard-trixie@sha256:9a7265791a44b34f03d87782b3e727b2b5ced6e0cad518ed14818bd25265a587
     # enablePDB stays unset: with one instance the chart drops CloudNativePG's
     # PodDisruptionBudget, so a node drain restarts the database elsewhere
     # (minutes without it) instead of hanging.
@@ -31,6 +35,10 @@ ferry-demo:
         isWALArchiver: true
         parameters:
           barmanObjectName: ferry-demo-b2
+          # One archive per Postgres major: pg_upgrade starts a new system
+          # at timeline 1, whose WAL would overwrite the old major's. The 18
+          # archive stays under ferry-demo-db/, no longer pruned by retention.
+          serverName: ferry-demo-db-pg19
 
   backup:
     # Nightly pg_dump; VolSync copies the volume to B2 (templates/volsync.yaml),
